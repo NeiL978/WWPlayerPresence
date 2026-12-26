@@ -7,6 +7,7 @@
 ## 功能
 
 - 隨 Discord 載入，每 15 秒讀取 WWPlayer 影片視窗的片名。
+- 簡短活動狀態直接顯示片名；完整活動卡片保留 WWPlayer 名稱與海報。
 - TMDB 精確名稱配對、海報、年份及類型；同名結果不明確或服務失敗時保留片名。
 - 在外掛設定輸入 API Key，可獨立測試、驗證後儲存或移除。
 - 金鑰透過 Electron safeStorage 在本機加密，不加入 Vencord 一般設定或雲端同步。
@@ -96,3 +97,4 @@ node .\tests\credentials.mjs ..\Vencord
 [GPL-3.0-or-later](LICENSE)。此專案使用 Codex 協助開發與測試，未經 Vencord、WWPlayer、Discord 或 TMDB 官方背書。
 
 資料及圖片來源 TMDB。This product uses the TMDB API but is not endorsed or certified by TMDB.
+
