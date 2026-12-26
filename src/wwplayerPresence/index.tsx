@@ -4,6 +4,7 @@ import { Paragraph } from "@components/Paragraph";
 import { Button } from "@components/Button";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import type { Activity } from "@vencord/discord-types";
+import { ActivityStatusDisplayType } from "@vencord/discord-types/enums";
 import { ApplicationAssetUtils, FluxDispatcher, React, TextInput } from "@webpack/common";
 
 const Native = VencordNative.pluginHelpers.WWPlayerPresence as PluginNative<typeof import("./native")>;
@@ -41,6 +42,7 @@ async function update() {
         if (!title || !/^\d{17,22}$/.test(applicationId)) { publish(null); return; }
         const activity: Activity = {
             application_id: applicationId, name: "WWPlayer", type: 3, flags: 1,
+            status_display_type: ActivityStatusDisplayType.DETAILS,
             details: title.slice(0, 128),
             state: metadata ? [metadata.year, metadata.kind === "tv" ? "影集" : "電影", "資料來源 TMDB"].filter(Boolean).join(" · ") : "Watching in WWPlayer"
         };
@@ -120,3 +122,4 @@ export default definePlugin({
     stop() { generation++; if (timer) clearInterval(timer); timer = undefined; status = "已停止"; publish(null); },
     flux: { START_SESSION() { FluxDispatcher.wait(() => void update()); } }
 });
+
