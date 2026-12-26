@@ -1,0 +1,21 @@
+# Credentials and personal settings must never be committed.
+config.json
+wwplayer-presence.json*
+*settings.json
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+# Generated builds and local tooling
+*.exe
+*.dll
+*.zip
+*.log
+node_modules/
+dist/
+work/
+Vencord/
+tests/.work/
+.DS_Store
