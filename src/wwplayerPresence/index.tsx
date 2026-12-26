@@ -50,8 +50,7 @@ async function update() {
             const icon = await asset(applicationId, "wwplayer-icon");
             activity.assets = { large_image: icon, large_text: "WWPlayer" };
             if (metadata?.image) activity.assets = {
-                large_image: await asset(applicationId, metadata.image), large_text: (metadata.name + " · TMDB").slice(0, 128),
-                small_image: icon, small_text: "WWPlayer"
+                large_image: await asset(applicationId, metadata.image), large_text: (metadata.name + " · TMDB").slice(0, 128)
             };
         } catch { /* Images must not prevent publishing the title. */ }
         if (metadata) {
